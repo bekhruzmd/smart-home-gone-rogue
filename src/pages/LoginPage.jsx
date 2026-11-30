@@ -14,8 +14,10 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
     setInfo('');
-    if (!email.includes('@')) return setError('Enter a valid email address.');
-    if (password.length < 6) return setError('Password must be at least 6 characters.');
+    const isDemoLogin = mode === 'signin' && email.trim().toLowerCase() === 'admin';
+    if (!isDemoLogin && !email.includes('@')) return setError(mode === 'signin' ? 'Enter your email address or admin for the professor demo.' : 'Enter a valid email address.');
+    if (!password) return setError('Enter your password.');
+    if (mode === 'signup' && password.length < 6) return setError('Password must be at least 6 characters.');
 
     setBusy(true);
     try {
@@ -51,8 +53,8 @@ export default function LoginPage() {
         <p className="muted">Sign in to take back control of your (simulated) smart home.</p>
 
         <form onSubmit={handleSubmit} noValidate>
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label htmlFor="email">{mode === 'signin' ? 'Email or username' : 'Email'}</label>
+          <input id="email" type={mode === 'signin' ? 'text' : 'email'} autoComplete={mode === 'signin' ? 'username' : 'email'} autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} />
           <label htmlFor="password">Password</label>
           <input
             id="password"
@@ -76,6 +78,10 @@ export default function LoginPage() {
           </button>
         </form>
 
+        {mode === 'signin' && (
+          <p className="muted small center">Professor demo: username <strong>admin</strong> · password <strong>1234</strong></p>
+        )}
+
         <p className="muted small center">
           {mode === 'signin' ? 'No account yet?' : 'Already have an account?'}{' '}
           <button
@@ -84,6 +90,7 @@ export default function LoginPage() {
             onClick={() => {
               setMode(mode === 'signin' ? 'signup' : 'signin');
               setError('');
+              setInfo('');
             }}
           >
             {mode === 'signin' ? 'Create one' : 'Sign in'}

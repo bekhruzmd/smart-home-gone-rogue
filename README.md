@@ -18,6 +18,13 @@ No real devices, sensors or emergency services are connected. Everything is a si
 
 ## Quick start
 
+Professor demo login: **admin** / **1234**. This is a shared classroom account
+with access only to its own simulated home, not an administrator role.
+The login page also shows these credentials. Regular email accounts still work.
+For a new Supabase project, run `node scripts/setup-professor-demo.mjs` once
+with an authenticated Supabase CLI to create and verify the confirmed demo account.
+The script keeps privileged API keys out of frontend code and environment files.
+
 ```bash
 npm install
 ```
